@@ -1,0 +1,439 @@
+﻿/* ==========================================================================
+    College Attendance System - shared styles
+    Palette: chalkboard green + chalk white + signal yellow.
+    Teammates: reuse these classes instead of writing new CSS
+        .page-header  .panel  .panel-title  .stat-row/.stat  .table-clean
+        .status .status-ok/.status-wait/.status-bad   .badge-present/-absent/-late/-excused
+        .filter-row   .form-narrow   .empty-state   .owner-pill   .action-row
+    ========================================================================== */
+:root {
+    --board: #16423c;
+    --board-dark: #0f302b;
+    --board-soft: #e4eee9;
+    --chalk: #f6f7f4;
+    --ink: #1d2b28;
+    --muted: #66736f;
+    --line: #d9e0dc;
+    --signal: #f2c230;
+    --bad: #b3372f;
+    --wait: #9a6b00;
+    --ok: #1f7a4d;
+    --bs-primary: var(--board);
+    --bs-link-color: var(--board);
+    --bs-link-hover-color: var(--board-dark);
+}
+
+body {
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+h1 {
+    font-size: 1.65rem;
+    font-weight: 650;
+    margin: 0;
+}
+
+a {
+    color: var(--board);
+}
+
+/* Buttons ------------------------------------------------------------------*/
+.btn-primary {
+    --bs-btn-bg: var(--board);
+    --bs-btn-border-color: var(--board);
+    --bs-btn-hover-bg: var(--board-dark);
+    --bs-btn-hover-border-color: var(--board-dark);
+    --bs-btn-active-bg: var(--board-dark);
+    --bs-btn-active-border-color: var(--board-dark);
+    --bs-btn-disabled-bg: var(--board);
+    --bs-btn-disabled-border-color: var(--board);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--board);
+    --bs-btn-border-color: var(--board);
+    --bs-btn-hover-bg: var(--board);
+    --bs-btn-hover-border-color: var(--board);
+    --bs-btn-active-bg: var(--board);
+    --bs-btn-active-border-color: var(--board);
+}
+
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--board);
+    box-shadow: 0 0 0 .2rem rgba(22, 66, 60, .18);
+}
+
+.form-check-input:checked {
+    background-color: var(--board);
+    border-color: var(--board);
+}
+
+:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
+}
+
+/* Top navigation -----------------------------------------------------------*/
+.app-nav {
+    background: var(--board);
+    padding: .6rem 0;
+}
+
+    .app-nav .navbar-brand {
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: .01em;
+    }
+
+    .app-nav .nav-link {
+        color: rgba(255, 255, 255, .78);
+        border-bottom: 2px solid transparent;
+        padding: .45rem .75rem;
+    }
+
+        .app-nav .nav-link:hover {
+            color: #fff;
+        }
+
+        .app-nav .nav-link.active {
+            color: #fff;
+            border-bottom-color: var(--signal);
+        }
+
+    .app-nav .navbar-toggler {
+        border-color: rgba(255, 255, 255, .5);
+    }
+
+    .app-nav .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+.btn-nav-user {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .35);
+}
+
+    .btn-nav-user:hover, .btn-nav-user.show {
+        color: #fff;
+        background: var(--board-dark);
+    }
+
+.role-pill {
+    background: var(--signal);
+    color: var(--board-dark);
+    border-radius: 999px;
+    padding: .05rem .55rem;
+    font-size: .75rem;
+    font-weight: 650;
+    margin-left: .35rem;
+}
+
+.app-main {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    min-height: 70vh;
+}
+
+.app-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+    padding: 1rem 0;
+}
+
+/* Page building blocks -----------------------------------------------------*/
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.owner-pill {
+    background: var(--board-soft);
+    color: var(--board);
+    border-radius: 999px;
+    padding: .2rem .8rem;
+    font-size: .85rem;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.panel-title {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin-bottom: .9rem;
+}
+
+.form-narrow {
+    max-width: 520px;
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    padding: .9rem 1.25rem;
+}
+
+    .filter-row .form-control {
+        flex: 1 1 220px;
+        max-width: 320px;
+    }
+
+    .filter-row .form-select {
+        width: auto;
+    }
+
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem !important;
+}
+
+.task-list {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+    .task-list li {
+        margin-bottom: .3rem;
+    }
+
+.detail-list {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: .4rem 1rem;
+    margin: 0;
+}
+
+    .detail-list dt {
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .detail-list dd {
+        margin: 0;
+    }
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--signal);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--board);
+    line-height: 1.1;
+}
+
+.stat-label {
+    color: var(--muted);
+}
+
+/* Tables & status chips ----------------------------------------------------*/
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table-clean {
+    --bs-table-bg: transparent;
+    vertical-align: middle;
+}
+
+    .table-clean thead th {
+        background: var(--board-soft);
+        color: var(--board-dark);
+        font-weight: 650;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+    }
+
+    .table-clean td, .table-clean th {
+        padding: .7rem 1rem;
+    }
+
+.status {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .1rem .65rem;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.status-ok {
+    background: #dff3e8;
+    color: var(--ok);
+}
+
+.status-wait {
+    background: #fbefcf;
+    color: var(--wait);
+}
+
+.status-bad {
+    background: #f8dedb;
+    color: var(--bad);
+}
+/* attendance statuses (Member 3) */
+.badge-present {
+    background: #dff3e8;
+    color: var(--ok);
+}
+
+.badge-absent {
+    background: #f8dedb;
+    color: var(--bad);
+}
+
+.badge-late {
+    background: #fbefcf;
+    color: var(--wait);
+}
+
+.badge-excused {
+    background: #e1e8f5;
+    color: #2d4f8a;
+}
+
+.badge-present, .badge-absent, .badge-late, .badge-excused {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .1rem .65rem;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+/* Password checklist -------------------------------------------------------*/
+.pw-rules {
+    list-style: none;
+    padding: 0;
+    margin: .5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .9rem;
+    font-size: .83rem;
+    color: var(--muted);
+}
+
+.pw-rules li::before {
+    content: "\25CB";
+    margin-right: .35rem;
+}
+
+.pw-rules li.ok {
+    color: var(--ok);
+}
+
+.pw-rules li.ok::before {
+    content: "\2713";
+}
+
+/* Map picker ---------------------------------------------------------------*/
+.map-frame {
+    height: 320px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+/* Login / register pages ---------------------------------------------------*/
+.auth-body {
+    background: var(--chalk);
+}
+
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(280px, 5fr) 7fr;
+}
+
+.auth-side {
+    background: var(--board);
+    color: #fff;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.auth-brand {
+    font-size: 2rem;
+    font-weight: 700;
+    border-bottom: 4px solid var(--signal);
+    display: inline-block;
+    align-self: flex-start;
+    padding-bottom: .4rem;
+}
+
+.auth-tagline {
+    margin-top: 1rem;
+    max-width: 22rem;
+    color: rgba(255, 255, 255, .8);
+}
+
+.auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-title {
+    margin-bottom: 1rem;
+}
+
+.auth-foot {
+    margin-top: 1.25rem;
+    color: var(--muted);
+}
+
+@media (max-width: 767px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-side {
+        padding: 1.5rem;
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
